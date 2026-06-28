@@ -299,14 +299,40 @@ CofrinhoPoupanca
 
 ## 9. Próximos Passos
 
-1. ~~Criar repositório `jotabank-frontend`~~ ✅ concluído
-2. ~~Criar o layout base do Angular (sidebar, header, design system)~~ ✅ concluído
-3. ~~Implementar o dashboard com saldo e extrato mock~~ ✅ concluído
-4. Criar `jotabank-backend` com Spring Boot 3.x + Java 21
-5. Configurar Docker Compose (PostgreSQL + Redis)
-6. Implementar módulo de autenticação no backend (cadastro + login + JWT)
-7. Integrar frontend ↔ backend no fluxo de login
-8. Implementar extrato e saldo reais via API
+### ✅ Concluído
+- Repositório `jotabank-frontend` criado e commitado
+- Layout base Angular (sidebar, header, design system dark mode)
+- Dashboard com saldo, atalhos e extrato mock
+- Telas de Login e Cadastro com validação
+- AuthService, AuthGuard e interceptor JWT
+
+---
+
+### ⏭️ PRÓXIMO PASSO — Criar o backend
+
+**O que fazer:**
+
+1. Criar a pasta `jotabank-backend` com Spring Boot Initializr:
+   - Dependências: Spring Web, Spring Security, Spring Data JPA, PostgreSQL Driver, Spring Boot DevTools, Lombok, Validation
+   - Java 21 · Maven · Packaging JAR
+
+2. Criar `docker-compose.yml` na raiz do projeto com:
+   - PostgreSQL 16 (porta 5432)
+   - Redis 7 (porta 6379)
+
+3. Implementar o módulo `auth/`:
+   - `POST /api/v1/auth/signup` — cadastro com CPF, nome, e-mail, senha
+   - `POST /api/v1/auth/login` — retorna `accessToken` + `refreshToken` + dados do usuário
+
+4. Testar a integração: rodar o backend + subir o Angular e fazer login de verdade
+
+---
+
+### Backlog (depois do backend)
+- Conta digital (saldo e extrato reais via API)
+- Pix básico entre contas internas
+- Cartão virtual
+- Fatura
 
 ---
 
