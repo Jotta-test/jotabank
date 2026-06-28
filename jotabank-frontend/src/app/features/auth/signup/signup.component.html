@@ -1,0 +1,55 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-card__logo">
+      <span class="logo-icon">J</span>
+      <span class="logo-text">JotaBank</span>
+    </div>
+
+    <h1 class="auth-card__title">Criar sua conta</h1>
+    <p class="auth-card__subtitle">Rápido, gratuito e sem burocracia</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <div class="form-field">
+        <label for="name">Nome completo</label>
+        <input id="name" type="text" formControlName="name" placeholder="João da Silva" autocomplete="name" />
+        @if (hasError('name')) { <span class="error">Informe seu nome completo.</span> }
+      </div>
+
+      <div class="form-field">
+        <label for="cpf">CPF (somente números)</label>
+        <input id="cpf" type="text" formControlName="cpf" placeholder="00000000000" maxlength="11" />
+        @if (hasError('cpf')) { <span class="error">CPF inválido.</span> }
+      </div>
+
+      <div class="form-field">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" formControlName="email" placeholder="seu@email.com" autocomplete="email" />
+        @if (hasError('email')) { <span class="error">Informe um e-mail válido.</span> }
+      </div>
+
+      <div class="form-field">
+        <label for="phone">Telefone</label>
+        <input id="phone" type="tel" formControlName="phone" placeholder="(11) 99999-9999" autocomplete="tel" />
+        @if (hasError('phone')) { <span class="error">Informe seu telefone.</span> }
+      </div>
+
+      <div class="form-field">
+        <label for="password">Senha</label>
+        <input id="password" type="password" formControlName="password" placeholder="••••••••" autocomplete="new-password" />
+        @if (hasError('password')) { <span class="error">Senha deve ter ao menos 6 caracteres.</span> }
+      </div>
+
+      @if (error()) {
+        <div class="auth-error">{{ error() }}</div>
+      }
+
+      <button type="submit" class="btn btn--primary btn--full" [disabled]="loading()">
+        {{ loading() ? 'Criando conta...' : 'Criar conta' }}
+      </button>
+    </form>
+
+    <p class="auth-card__link">
+      Já tem uma conta? <a routerLink="/auth/login">Entrar</a>
+    </p>
+  </div>
+</div>

@@ -1,0 +1,171 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 800px;
+}
+
+/* Saldo */
+.balance-card {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+  }
+
+  &__label {
+    font-size: .8125rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  &__toggle {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    padding: var(--space-1);
+    border-radius: var(--radius-sm);
+    &:hover { background: var(--color-surface-2); }
+  }
+
+  &__amount {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -.5px;
+    margin-bottom: var(--space-2);
+  }
+
+  &__cdi {
+    font-size: .8125rem;
+    font-weight: 500;
+  }
+}
+
+.balance-hidden {
+  letter-spacing: 4px;
+  font-size: 1.5rem;
+  color: var(--color-text-muted);
+}
+
+/* Atalhos */
+.shortcuts {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.shortcut {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  font-size: .8125rem;
+  font-weight: 500;
+  transition: all var(--transition);
+
+  &:hover {
+    border-color: var(--color-primary);
+    background: rgba(139, 92, 246, .08);
+  }
+
+  &__icon {
+    font-size: 1.25rem;
+    color: var(--color-primary-light);
+  }
+}
+
+/* Grid inferior */
+.dashboard__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.info-card {
+  &__label {
+    font-size: .8125rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-2);
+  }
+
+  &__value {
+    font-size: 1.375rem;
+    font-weight: 700;
+    margin-bottom: var(--space-3);
+  }
+
+  &__sub {
+    font-size: .75rem;
+    margin-top: var(--space-2);
+  }
+}
+
+.credit-bar {
+  height: 4px;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+
+  &__fill {
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+    transition: width .3s ease;
+  }
+}
+
+/* Transações */
+.transactions {
+  &__title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: var(--space-4);
+  }
+}
+
+.tx-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.tx-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+
+  &:last-child { border-bottom: none; }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__desc {
+    font-size: .9375rem;
+    font-weight: 500;
+  }
+
+  &__meta {
+    font-size: .75rem;
+    color: var(--color-text-muted);
+  }
+
+  &__amount {
+    font-size: .9375rem;
+    font-weight: 600;
+
+    &.credit { color: var(--color-success); }
+    &.debit  { color: var(--color-text); }
+  }
+}

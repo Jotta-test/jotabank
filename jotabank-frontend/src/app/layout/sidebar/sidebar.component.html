@@ -1,0 +1,30 @@
+<aside class="sidebar">
+  <div class="sidebar__logo">
+    <span class="logo-icon">J</span>
+    <span class="logo-text">JotaBank</span>
+  </div>
+
+  <nav class="sidebar__nav">
+    @for (item of navItems; track item.route) {
+      <a
+        class="nav-item"
+        [routerLink]="item.route"
+        routerLinkActive="nav-item--active"
+      >
+        <span class="nav-item__icon">{{ item.icon }}</span>
+        <span class="nav-item__label">{{ item.label }}</span>
+      </a>
+    }
+  </nav>
+
+  <div class="sidebar__footer">
+    <a class="nav-item" routerLink="/profile" routerLinkActive="nav-item--active">
+      <span class="nav-item__icon">◯</span>
+      <span class="nav-item__label">Perfil</span>
+    </a>
+    <button class="nav-item nav-item--danger" (click)="auth.logout()">
+      <span class="nav-item__icon">⎋</span>
+      <span class="nav-item__label">Sair</span>
+    </button>
+  </div>
+</aside>

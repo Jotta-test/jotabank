@@ -1,0 +1,90 @@
+<div class="dashboard">
+
+  <!-- Saldo -->
+  <section class="balance-card card">
+    <div class="balance-card__header">
+      <span class="balance-card__label">Saldo disponível</span>
+      <button class="balance-card__toggle" (click)="toggleBalance()" title="Mostrar/esconder saldo">
+        {{ balanceVisible() ? '👁' : '👁‍🗨' }}
+      </button>
+    </div>
+    <div class="balance-card__amount">
+      @if (balanceVisible()) {
+        {{ balance() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+      } @else {
+        <span class="balance-hidden">•••••</span>
+      }
+    </div>
+    <p class="balance-card__cdi text-success">+R$ 0,52 hoje · 100% CDI</p>
+  </section>
+
+  <!-- Atalhos -->
+  <section class="shortcuts">
+    <button class="shortcut">
+      <span class="shortcut__icon">◈</span>
+      <span>Pix</span>
+    </button>
+    <button class="shortcut">
+      <span class="shortcut__icon">↑</span>
+      <span>Transferir</span>
+    </button>
+    <button class="shortcut">
+      <span class="shortcut__icon">◎</span>
+      <span>Pagar</span>
+    </button>
+    <button class="shortcut">
+      <span class="shortcut__icon">↓</span>
+      <span>Depositar</span>
+    </button>
+  </section>
+
+  <!-- Cards inferiores -->
+  <div class="dashboard__grid">
+
+    <!-- Cartão de crédito -->
+    <div class="card info-card">
+      <p class="info-card__label">Fatura atual</p>
+      <p class="info-card__value">
+        {{ creditUsed() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+      </p>
+      <div class="credit-bar">
+        <div
+          class="credit-bar__fill"
+          [style.width.%]="(creditUsed() / creditLimit()) * 100"
+        ></div>
+      </div>
+      <p class="info-card__sub text-muted">
+        Limite disponível:
+        {{ creditAvailable | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+      </p>
+    </div>
+
+    <!-- Rendimento -->
+    <div class="card info-card">
+      <p class="info-card__label">Rendimento mensal</p>
+      <p class="info-card__value text-success">+ R$ 21,45</p>
+      <p class="info-card__sub text-muted">100% do CDI · Líquido de IR</p>
+    </div>
+
+  </div>
+
+  <!-- Últimas transações -->
+  <section class="transactions card">
+    <h2 class="transactions__title">Últimas movimentações</h2>
+    <ul class="tx-list">
+      @for (tx of transactions(); track tx.id) {
+        <li class="tx-item">
+          <div class="tx-item__info">
+            <span class="tx-item__desc">{{ tx.description }}</span>
+            <span class="tx-item__meta">{{ tx.category }} · {{ tx.date | date:'dd/MM':'':'pt-BR' }}</span>
+          </div>
+          <span class="tx-item__amount" [class.credit]="tx.type === 'credit'" [class.debit]="tx.type === 'debit'">
+            {{ tx.type === 'credit' ? '+' : '-' }}
+            {{ tx.amount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+          </span>
+        </li>
+      }
+    </ul>
+  </section>
+
+</div>

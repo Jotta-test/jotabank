@@ -1,0 +1,15 @@
+<header class="header">
+  <div class="header__greeting">
+    <p class="greeting-sub">Olá,</p>
+    <p class="greeting-name">{{ auth.user()?.name ?? 'usuário' }}</p>
+  </div>
+
+  <div class="header__actions">
+    <button class="header__btn" title="Notificações">
+      <span>🔔</span>
+    </button>
+    <div class="header__avatar">
+      {{ (auth.user()?.name ?? 'U')[0].toUpperCase() }}
+    </div>
+  </div>
+</header>

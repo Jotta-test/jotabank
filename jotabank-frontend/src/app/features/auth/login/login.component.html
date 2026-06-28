@@ -1,0 +1,54 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-card__logo">
+      <span class="logo-icon">J</span>
+      <span class="logo-text">JotaBank</span>
+    </div>
+
+    <h1 class="auth-card__title">Bem-vindo de volta</h1>
+    <p class="auth-card__subtitle">Entre na sua conta para continuar</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <div class="form-field">
+        <label for="email">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="seu@email.com"
+          autocomplete="email"
+        />
+        @if (hasError('email')) {
+          <span class="error">Informe um e-mail válido.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="password">Senha</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="••••••••"
+          autocomplete="current-password"
+        />
+        @if (hasError('password')) {
+          <span class="error">Senha deve ter ao menos 6 caracteres.</span>
+        }
+      </div>
+
+      @if (error()) {
+        <div class="auth-error">{{ error() }}</div>
+      }
+
+      <button type="submit" class="btn btn--primary btn--full" [disabled]="loading()">
+        {{ loading() ? 'Entrando...' : 'Entrar' }}
+      </button>
+    </form>
+
+    <p class="auth-card__link">
+      Não tem uma conta?
+      <a routerLink="/auth/signup">Criar conta</a>
+    </p>
+  </div>
+</div>
